@@ -1,0 +1,90 @@
+# ==========================================
+# Traffic Accident Analysis & Visualization
+# ==========================================
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# ------------------------------------------
+# 1. Create Sample Traffic Accident Dataset
+# ------------------------------------------
+np.random.seed(42)
+
+n = 500
+df = pd.DataFrame({
+    "Hour": np.random.randint(0, 24, n),
+    "Weather": np.random.choice(["Clear", "Rain", "Fog", "Snow"], n),
+    "Road_Condition": np.random.choice(["Dry", "Wet", "Icy"], n),
+    "Latitude": np.random.uniform(18.50, 18.70, n),
+    "Longitude": np.random.uniform(73.75, 73.95, n),
+    "Accident_Severity": np.random.choice(["Minor", "Major", "Fatal"], n, p=[0.6, 0.3, 0.1])
+})
+
+# ------------------------------------------
+# 2. Accidents by Time of Day
+# ------------------------------------------
+plt.figure()
+df["Hour"].hist(bins=24)
+plt.title("Accidents by Hour of Day")
+plt.xlabel("Hour")
+plt.ylabel("Number of Accidents")
+plt.show()
+
+# ------------------------------------------
+# 3. Accidents by Weather Condition
+# ------------------------------------------
+plt.figure()
+df["Weather"].value_counts().plot(kind="bar")
+plt.title("Accidents by Weather Condition")
+plt.xlabel("Weather")
+plt.ylabel("Number of Accidents")
+plt.show()
+
+# ------------------------------------------
+# 4. Accidents by Road Condition
+# ------------------------------------------
+plt.figure()
+df["Road_Condition"].value_counts().plot(kind="bar")
+plt.title("Accidents by Road Condition")
+plt.xlabel("Road Condition")
+plt.ylabel("Number of Accidents")
+plt.show()
+
+# ------------------------------------------
+# 5. Accident Severity Distribution
+# ------------------------------------------
+plt.figure()
+df["Accident_Severity"].value_counts().plot(kind="bar")
+plt.title("Accident Severity Distribution")
+plt.xlabel("Severity")
+plt.ylabel("Count")
+plt.show()
+
+# ------------------------------------------
+# 6. Accident Hotspots (Location Scatter)
+# ------------------------------------------
+plt.figure()
+plt.scatter(df["Longitude"], df["Latitude"])
+plt.title("Accident Hotspots (Location Map View)")
+plt.xlabel("Longitude")
+plt.ylabel("Latitude")
+plt.show()
+
+# ------------------------------------------
+# 7. Correlation Heatmap (Numerical Only)
+# ------------------------------------------
+plt.figure()
+sns.heatmap(df.corr(numeric_only=True), annot=True)
+plt.title("Correlation Matrix")
+plt.show()
+
+# ------------------------------------------
+# Key Insights
+# ------------------------------------------
+print("Peak Accident Hour:")
+print(df["Hour"].value_counts().head())
+
+print("\nMost Common Weather Condition:")
+print(df["Weather"].value_counts().head())
